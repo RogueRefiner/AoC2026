@@ -11,7 +11,7 @@
 //     std::cout << pair_elem.first << " " << pair_elem.second << "\n";
 //   }
 
-void print(std::vector<int> arr) {
+void print(std::vector<int> &arr) {
   for (int i = 0; i < arr.size(); i++) {
     std::cout << arr[i] << "\n";
   }
@@ -29,7 +29,7 @@ std::vector<int> read_file(std::string &filename) {
   return input;
 }
 
-void build_freq_map(std::unordered_map<int, int> &freq, std::vector<int> arr) {
+void build_freq_map(std::unordered_map<int, int> &freq, std::vector<int> &arr) {
   for (int x : arr) {
     freq[x]++;
   }
@@ -53,8 +53,8 @@ void dedup(std::vector<int> &res) {
   res.erase(it, res.end());
 }
 
-int product_of_first_or_lastN(const std::vector<int> &arr, int n,
-                              bool fromStart) {
+int product_of_first_or_last_N(const std::vector<int> &arr, int n,
+                               bool fromStart) {
   int result = 1;
 
   for (int i = 0; i < n; ++i) {
@@ -74,7 +74,7 @@ int task1(std::string &filename) {
   sort_vec(freq, res);
   dedup(res);
 
-  return product_of_first_or_lastN(res, 3, true);
+  return product_of_first_or_last_N(res, 3, true);
 }
 
 int task2(std::string &filename) {
@@ -85,7 +85,7 @@ int task2(std::string &filename) {
   build_freq_map(freq, input);
   sort_vec(freq, res);
   dedup(res);
-  return product_of_first_or_lastN(res, 3, false);
+  return product_of_first_or_last_N(res, 3, false);
 }
 
 int main() {
