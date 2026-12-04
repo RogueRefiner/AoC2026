@@ -53,7 +53,8 @@ void dedup(std::vector<int> &res) {
   res.erase(it, res.end());
 }
 
-int productOfFirstOrLastN(const std::vector<int> &arr, int n, bool fromStart) {
+int product_of_first_or_lastN(const std::vector<int> &arr, int n,
+                              bool fromStart) {
   int result = 1;
 
   for (int i = 0; i < n; ++i) {
@@ -73,7 +74,7 @@ int task1(std::string &filename) {
   sort_vec(freq, res);
   dedup(res);
 
-  return productOfFirstOrLastN(res, 3, true);
+  return product_of_first_or_lastN(res, 3, true);
 }
 
 int task2(std::string &filename) {
@@ -84,7 +85,7 @@ int task2(std::string &filename) {
   build_freq_map(freq, input);
   sort_vec(freq, res);
   dedup(res);
-  return productOfFirstOrLastN(res, 3, false);
+  return product_of_first_or_lastN(res, 3, false);
 }
 
 int main() {
