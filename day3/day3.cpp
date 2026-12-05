@@ -35,21 +35,11 @@ int count_squares(std::vector<int> &idxs, std::vector<std::string> &input,
         continue;
       }
 
-      // std::cout << "y: " << y << " x: " << x << " dist: " << dist
-      //           << " target row: " << target_row << "\n";
-
       if (input[y][x] == '#' && input[y][x + dist] == '#' &&
           input[target_row][x + dist] == '#' && input[target_row][x] == '#') {
         squares++;
-        // std::cout << "SQUARE: " << " input[y][x] " << y << " " << x
-        //           << " input[y][x+dist] " << y << " " << x + dist
-        //           << " input[target_row][x+dist] " << target_row << " "
-        //           << x + dist << " input[target_row][x] " << target_row << "
-        //           "
-        //           << x << " test " << input[target_row][x] << "\n ";
       }
     }
-    // std::cout << "\n";
   }
   return squares;
 }
@@ -63,8 +53,6 @@ int iterate_over_grid(std::vector<std::string> &input) {
       char element = input[y][x];
       if (element == '#') {
         idxs.push_back(x);
-        // std::cout << "y: " << y << " x: " << x << " value: " << input[y][x]
-        //           << "\n";
       }
     }
     ret += count_squares(idxs, input, y);
